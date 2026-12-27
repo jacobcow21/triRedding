@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local data and secrets
+*.db
+.env
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store

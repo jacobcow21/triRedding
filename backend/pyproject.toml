@@ -1,0 +1,33 @@
+[project]
+name = "triredding-api"
+version = "0.1.0"
+description = "API for triRedding, a triathlon training tracker"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi[standard]>=0.115",
+  "sqlmodel>=0.0.24",
+  "alembic>=1.14",
+  "pydantic-settings>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# FastAPI's Depends() and Query() are meant to be called in argument defaults.
+ignore = ["B008"]
